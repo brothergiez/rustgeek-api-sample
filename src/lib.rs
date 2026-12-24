@@ -1,0 +1,12 @@
+//! rustgeek-api, a REST API built with RustGeek.
+
+pub mod app;
+pub mod config;
+pub mod controllers;
+pub mod jobs;
+pub mod middleware;
+pub mod models;
+pub mod repositories;
+pub mod requests;
+pub mod routes;
+pub mod services;

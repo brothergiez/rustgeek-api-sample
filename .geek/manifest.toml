@@ -1,0 +1,168 @@
+# Written by geek. The hashes are the files as the generator left them.
+template = 2
+cli = "1.2.0"
+
+[[files]]
+path = ".env.example"
+hash = "sha256:46620e01220aa036e7978a1c1166d5ed3def029a4762f2c4115e1946176d53b4"
+origin = "new"
+
+[[files]]
+path = ".gitignore"
+hash = "sha256:c77e2f836314bf66d2fe097835c46122691a6d84c31447738f1d4ffed5c8a9c1"
+origin = "new"
+
+[[files]]
+path = "Cargo.toml"
+hash = "sha256:92c363e861d67efca51b8738cc1bf0b1481c654f76d78c0eb0ed94fded1bed36"
+origin = "new"
+
+[[files]]
+path = "README.md"
+hash = "sha256:db47a896eed17705c888d6d602373ef4b7a03b62154fae27a882415255f6c7c1"
+origin = "new"
+
+[[files]]
+path = "geek.toml"
+hash = "sha256:8deb08b56f45aae1b0d07dfb3dfdc5f6dcda4fbaa8b2f7ca6f844a57b90a222b"
+origin = "new"
+
+[[files]]
+path = "migrations/.gitkeep"
+hash = "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+origin = "new"
+
+[[files]]
+path = "migrations/20261224224832_create_users.down.sql"
+hash = "sha256:bf5253232ebce1e3c8c44804f8bde43a1bedcaf87e508a3c607e08d63f31c038"
+origin = "make:migration"
+
+[[files]]
+path = "migrations/20261224224832_create_users.up.sql"
+hash = "sha256:0facb04d9b7d5c4f87152a904d3dc86d93aa02653cf3521926fa0992b32a3454"
+origin = "make:migration"
+
+[[files]]
+path = "migrations/20261224231142_create_auth_sessions.down.sql"
+hash = "sha256:bf5253232ebce1e3c8c44804f8bde43a1bedcaf87e508a3c607e08d63f31c038"
+origin = "make:migration"
+
+[[files]]
+path = "migrations/20261224231142_create_auth_sessions.up.sql"
+hash = "sha256:0facb04d9b7d5c4f87152a904d3dc86d93aa02653cf3521926fa0992b32a3454"
+origin = "make:migration"
+
+[[files]]
+path = "seeds/users.sql"
+hash = "sha256:a3e1f002ccd878df8653637f8a2e6ec399c375830278f5c63f994b9739b0dbea"
+origin = "make:seed"
+
+[[files]]
+path = "src/app.rs"
+hash = "sha256:15b4378b94d56185d191c5775b4fd937fdb8bec13554d5706045e10a8d96e519"
+origin = "new"
+
+[[files]]
+path = "src/config/mod.rs"
+hash = "sha256:98121d572846685bcbbf1a93e959de57e1fb99d3aad412b0c6beae6bc506431f"
+origin = "new"
+
+[[files]]
+path = "src/controllers/auth_controller.rs"
+hash = "sha256:1b9ae60e90c93a0ac840636ba87b844db050e8f92001cd710c48fd72b360e227"
+origin = "make:controller"
+
+[[files]]
+path = "src/controllers/health_controller.rs"
+hash = "sha256:a39e7da361f212d31bd3c82b34627d8d7eb8cfbca243912d90c24455efbe8d21"
+origin = "new"
+
+[[files]]
+path = "src/controllers/mod.rs"
+hash = "sha256:9ce4e09ed8a078d4185af467971b2b089f35589bf2edc2a5e99d4e5a3b7ebeb8"
+origin = "new"
+
+[[files]]
+path = "src/controllers/user_controller.rs"
+hash = "sha256:b7fece62efe8c803c0dd7245879d964394c33976110de835d70583268ad85361"
+origin = "make:controller"
+
+[[files]]
+path = "src/jobs/mod.rs"
+hash = "sha256:7bb742744c20b797ee973b28774f1ddb4d905482b6f6f0db4437675c4b01ea9b"
+origin = "new"
+
+[[files]]
+path = "src/lib.rs"
+hash = "sha256:336fa754a9e1d9609680b51bb22a33f8487e8cc15c849a0fc4fb968325af86ee"
+origin = "new"
+
+[[files]]
+path = "src/main.rs"
+hash = "sha256:4d9a19ec543d38249982502cdac151b93337aa0f3d061e59ec86f2227e92bd30"
+origin = "new"
+
+[[files]]
+path = "src/middleware/mod.rs"
+hash = "sha256:5ef668ab4b721a19919fd08a1b6997850262fc944ac3c7f56bde4b16744e7e13"
+origin = "new"
+
+[[files]]
+path = "src/middleware/require_bearer_middleware.rs"
+hash = "sha256:82e1ec134eb3d7e5fefc660e7f6cd52dd4d9082e468fd3aefc0c92647e4cbdc3"
+origin = "make:middleware"
+
+[[files]]
+path = "src/models/health.rs"
+hash = "sha256:846f3dabd6eddbb7be036152d65edd5c222ab210044e3659bb338d6ed1b095cf"
+origin = "new"
+
+[[files]]
+path = "src/models/mod.rs"
+hash = "sha256:8a34abe337a47d22683f14cac1cac2b45d0e26770e2147c4096c122b6037985c"
+origin = "new"
+
+[[files]]
+path = "src/models/user.rs"
+hash = "sha256:034ffe59212675f3a649a0efdd6689a31ab82131a24bfd9f942aac9171710fd3"
+origin = "make:model"
+
+[[files]]
+path = "src/repositories/mod.rs"
+hash = "sha256:9be94a58fca9507e6b6f529743f4ccb066def632c8db4211a8d8cf63850b8105"
+origin = "new"
+
+[[files]]
+path = "src/requests/mod.rs"
+hash = "sha256:5fb8523c836e5845e5962543a3e45f66e4db65ea01febe6c29a33867ffbf4233"
+origin = "new"
+
+[[files]]
+path = "src/routes.rs"
+hash = "sha256:3a883d7eacc47fdacf36f0682134b8900a4ab59955f3f2f2e9374649b4d98717"
+origin = "new"
+
+[[files]]
+path = "src/services/auth_service.rs"
+hash = "sha256:33ac24dedd0c82829d01912d27c909e30792217ac2e72452864ebe32b4ee8f8f"
+origin = "make:service"
+
+[[files]]
+path = "src/services/health_service.rs"
+hash = "sha256:b3ae8949d114ab2f0511accbe0c793365d791fb9582b2d10d557e081af0656f3"
+origin = "new"
+
+[[files]]
+path = "src/services/mod.rs"
+hash = "sha256:b6bf05c076ab67dae79fc5d2d3c3f35d34db6c0795d298a8a384e09a9d999c4e"
+origin = "new"
+
+[[files]]
+path = "src/services/user_service.rs"
+hash = "sha256:ba041a02f28e337ef827f2a0c593404bbbdf6eb7bc4116d2e1ffafa1592961ee"
+origin = "make:service"
+
+[[files]]
+path = "tests/api.rs"
+hash = "sha256:9d9c82128be28a28970fd3c0d7c7e677dc6ca755168ae8f90cf721f67995adad"
+origin = "new"

@@ -1,0 +1,36 @@
+# Any key can be overridden with an environment variable, for example
+# GEEK_SERVER__PORT=8080.
+
+[server]
+host = "127.0.0.1"
+port = 3000
+
+[logging]
+level = "info"
+format = "pretty"
+
+[database]
+# Used by `geek migrate`. Set DATABASE_URL in `.env` or the environment.
+url = "${DATABASE_URL}"
+max_connections = 10
+min_connections = 1
+acquire_timeout = 30
+idle_timeout = 600
+max_lifetime = 1800
+slow_query_threshold = 1000
+
+[auth]
+secret = "${JWT_SECRET}"
+issuer = "rustgeek-api"
+access_ttl = 900
+refresh_ttl = 1209600
+session_ttl = 7776000
+
+[cors]
+allowed_origins = ["${APP_ORIGIN:-http://localhost:5173}"]
+exposed_headers = ["x-request-id", "retry-after"]
+
+[queue]
+# sync runs a job during dispatch. Use database, redis or sqs with `geek queue:work`.
+connection = "sync"
+name = "default"
