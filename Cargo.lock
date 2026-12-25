@@ -1301,9 +1301,9 @@ checksum = "2af34bff64b5830c0d8e220b4e63492bc310b6abc7a97cd7dd4e28899b98ffbf"
 
 [[package]]
 name = "rustgeek"
-version = "1.2.1"
+version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4900b576cf8e1a0cba83b0f0294cd613f8358f4962958410571082ad93f524d5"
+checksum = "4a77654cdaae91570ec74cef9f72a97b8c67e7d1d0799de462ceb663cc5f5d3c"
 dependencies = [
  "rustgeek-auth",
  "rustgeek-cloud",
@@ -1382,9 +1382,9 @@ dependencies = [
 
 [[package]]
 name = "rustgeek-cloud"
-version = "1.2.1"
+version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3cec92d878d475b1369cc1fcaf6263a887d0e77b6ed437709df810bb3bbe0295"
+checksum = "034ff3179ee3e1c34e86111cd3796b8f2bf26de849d9195b98505440ccb0affd"
 dependencies = [
  "base64 0.23.1",
  "chrono",
