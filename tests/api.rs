@@ -274,6 +274,18 @@ async fn manages_users_when_authenticated() {
         .await
         .assert_status(403);
 
+    app.delete(&format!("/users/{other_id}"))
+        .bearer(admin_access)
+        .send()
+        .await
+        .assert_status(204);
+
+    app.get(&format!("/users/{other_id}"))
+        .bearer(admin_access)
+        .send()
+        .await
+        .assert_status(404);
+
     app.delete(&format!("/users/{id}"))
         .bearer(access)
         .send()

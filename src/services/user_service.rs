@@ -76,7 +76,8 @@ impl UserService {
     }
 
     pub async fn delete(&self, identity: &Identity, id: u64) -> Result<(), UserError> {
-        require_self(identity, id)?;
+        self.get(id).await?;
+        require_self_or_permission(identity, id, "users:delete")?;
         if self.users.delete(id).await? {
             self.tokens.revoke_subject(&id.to_string()).await?;
             Ok(())
@@ -102,5 +103,19 @@ fn require_self(identity: &Identity, id: u64) -> Result<(), UserError> {
         Ok(())
     } else {
         Err(UserError::Forbidden)
+    }
+}
+
+fn require_self_or_permission(
+    identity: &Identity,
+    id: u64,
+    permission: &str,
+) -> Result<(), UserError> {
+    if subject_id(identity)? == id {
+        Ok(())
+    } else {
+        identity
+            .require_permission(permission)
+            .map_err(UserError::from)
     }
 }

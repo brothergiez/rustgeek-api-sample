@@ -1,7 +1,7 @@
 -- Local development accounts.
 -- password for both: a-long-password
 -- ana@example.com is a normal user.
--- admin@example.com can list and create users.
+-- admin@example.com can list, create, and delete users.
 INSERT INTO users (email, password_hash, role)
 VALUES
     (

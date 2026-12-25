@@ -81,14 +81,14 @@ impl UserController {
         Ok(Json(self.users.update(&user, id, input).await?))
     }
 
-    /// Delete the signed-in user's account.
+    /// Delete a user. Owners may delete themselves; admins may delete any account.
     #[delete(
         "/:id<uint>",
         name = "users.destroy",
         status = 204,
         errors(
             401 = "Authentication required",
-            403 = "You can only change your own account",
+            403 = "You can only delete your own account",
             404 = "No such user"
         )
     )]
