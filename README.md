@@ -9,6 +9,7 @@ curl http://127.0.0.1:3000/health/live
 curl http://127.0.0.1:3000/health/ready
 curl http://127.0.0.1:3000/metrics
 open http://127.0.0.1:3000/docs
+open http://127.0.0.1:3000/graphql
 ```
 
 Set `DATABASE_URL` and `JWT_SECRET` in `.env`, then apply migrations:
@@ -47,6 +48,20 @@ curl -X POST http://127.0.0.1:3000/auth/refresh \
 curl -X POST http://127.0.0.1:3000/auth/logout \
   -H 'content-type: application/json' \
   -d "{\"refresh_token\":\"$REFRESH_TOKEN\"}"
+
+# The same accounts are available over GraphQL.
+curl http://127.0.0.1:3000/graphql \
+  -H 'content-type: application/json' \
+  -d '{"query":"{ health { status database } }"}'
+
+curl http://127.0.0.1:3000/graphql \
+  -H 'content-type: application/json' \
+  -d '{"query":"mutation { login(input: { email: \"ana@example.com\", password: \"a-long-password\" }) { accessToken } }"}'
+
+curl http://127.0.0.1:3000/graphql \
+  -H 'content-type: application/json' \
+  -H "authorization: Bearer $ACCESS_TOKEN" \
+  -d '{"query":"{ me { id email role } }"}'
 ```
 
 ## Layout
@@ -56,6 +71,7 @@ curl -X POST http://127.0.0.1:3000/auth/logout \
 | `src/app.rs` | Builds the application: middleware and documentation |
 | `src/routes.rs` | Registers the controllers |
 | `src/controllers/` | HTTP handlers |
+| `src/graphql/` | GraphQL queries, mutations and a subscription sample |
 | `src/services/` | Business logic, resolved through dependency injection |
 | `src/repositories/` | Data access |
 | `src/models/` | Domain types |

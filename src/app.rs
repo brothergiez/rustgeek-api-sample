@@ -25,6 +25,7 @@ pub async fn build(config: Config, queue: Queue) -> GeekResult<GeekApp> {
         .token_service()?
         .store(MysqlTokenStore::new(db.clone()));
     let cors = config::cors(&config)?;
+    let rbac = roles();
 
     let metrics = database::observe(Metrics::new(), &db);
 
@@ -36,6 +37,7 @@ pub async fn build(config: Config, queue: Queue) -> GeekResult<GeekApp> {
         .instance(db.clone())
         .instance(PasswordHasher::new())
         .instance(tokens.clone())
+        .instance(rbac.clone())
         .instance_arc::<dyn UserRepository>(Arc::new(MysqlUserRepository::new(db.clone())))
         .try_register(
             Lifetime::Singleton,
@@ -46,13 +48,15 @@ pub async fn build(config: Config, queue: Queue) -> GeekResult<GeekApp> {
 
     // Swagger UI at /docs, the document at /openapi.json.
     app.openapi(OpenApi::new("rustgeek-api", env!("CARGO_PKG_VERSION")).bearer_auth());
+    // Playground at /graphql when the browser asks for HTML.
+    app.graphql("/graphql", crate::graphql::schema());
 
     app.middleware(RequestIdMiddleware::new())
         .middleware(Logger::new())
         .middleware(SecurityHeaders::new())
         .middleware(cors.build()?)
         .middleware(RateLimit::per_minute(300))
-        .middleware(Authenticate::new(tokens).rbac(roles()).optional());
+        .middleware(Authenticate::new(tokens).rbac(rbac).optional());
 
     crate::services::register(&mut app);
     crate::routes::register(&mut app);

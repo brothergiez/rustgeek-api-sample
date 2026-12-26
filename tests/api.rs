@@ -299,6 +299,78 @@ async fn manages_users_when_authenticated() {
         .assert_status(401);
 }
 
+async fn graphql(app: &App, query: &str, token: Option<&str>) -> Value {
+    let mut request = app
+        .post("/graphql")
+        .json(&json!({ "query": query }));
+    if let Some(token) = token {
+        request = request.bearer(token);
+    }
+    let response = request.send().await;
+    response.assert_status(200);
+    response.json()
+}
+
+#[tokio::test]
+async fn serves_accounts_over_graphql() {
+    let app = build_test_app().await;
+    let email = unique_email();
+    let password = "a-long-password";
+
+    let health = graphql(&app, "{ health { status database } }", None).await;
+    assert_eq!(health["data"]["health"]["status"], "up");
+    assert_eq!(health["data"]["health"]["database"], "up");
+
+    let registered = graphql(
+        &app,
+        &format!(
+            "mutation {{ register(input: {{ email: \"{email}\", password: \"{password}\" }}) {{ email role }} }}"
+        ),
+        None,
+    )
+    .await;
+    assert_eq!(registered["data"]["register"]["email"], email);
+    assert_eq!(registered["data"]["register"]["role"], "user");
+
+    let rejected = graphql(&app, "{ me { email } }", None).await;
+    assert_eq!(rejected["data"]["me"], Value::Null);
+    assert!(rejected["errors"].as_array().is_some_and(|errors| !errors.is_empty()));
+
+    let logged_in = graphql(
+        &app,
+        &format!(
+            "mutation {{ login(input: {{ email: \"{email}\", password: \"{password}\" }}) {{ accessToken }} }}"
+        ),
+        None,
+    )
+    .await;
+    let access = logged_in["data"]["login"]["accessToken"]
+        .as_str()
+        .expect("access token");
+
+    let me = graphql(&app, "{ me { email role } }", Some(access)).await;
+    assert_eq!(me["data"]["me"]["email"], email);
+
+    let denied = graphql(&app, "{ users(limit: 1) { email } }", Some(access)).await;
+    assert_eq!(denied["data"]["users"], Value::Null);
+    assert!(denied["errors"].as_array().is_some_and(|errors| !errors.is_empty()));
+
+    promote_admin(&email).await;
+    let admin = graphql(
+        &app,
+        &format!(
+            "mutation {{ login(input: {{ email: \"{email}\", password: \"{password}\" }}) {{ accessToken }} }}"
+        ),
+        None,
+    )
+    .await;
+    let admin_access = admin["data"]["login"]["accessToken"]
+        .as_str()
+        .expect("admin access token");
+    let listed = graphql(&app, "{ users(limit: 1) { email } }", Some(admin_access)).await;
+    assert_eq!(listed["data"]["users"].as_array().map(Vec::len), Some(1));
+}
+
 #[tokio::test]
 async fn revokes_sessions_after_a_password_change() {
     let app = build_test_app().await;
